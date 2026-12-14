@@ -15,6 +15,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Install nightly Rust (crate uses #![feature])
+        run: rustup toolchain install nightly --profile minimal && rustup default nightly
       - name: Build
         run: cargo build --release
       - name: Run tests
